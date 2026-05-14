@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+// Minimal LKTransfer proto subset reconstructed from the generated
+// client files in Protos-LKTransfer for k6-based testing.
+option csharp_namespace = "LKTransferWS.gRPC.Client";
+
+import "account_message.proto";
+import "file_message.proto";
+import "common_message.proto";
+
+service LKTransferWS {
+  rpc ValidateAccount(ValidateAccountRequest) returns (Response);
+  rpc RegisterAccount(RegisterAccountRequest) returns (RegisterAccountResponse);
+  rpc TestInterfaces(TestInterfaceRequest) returns (TestInterfaceResponse);
+  rpc FileRequest(FileReqRequest) returns (FileResponse);
+  rpc FileRequestCmp(FileReqRequest) returns (FileResponse);
+  rpc FileSubmitCmp(FileSubmitRequest) returns (FileSubmitResponse);
+  rpc FileSubmitJava(FileSubmitRequest) returns (Response);
+}
+

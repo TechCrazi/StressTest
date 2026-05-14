@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+// Minimal LKTransfer proto subset reconstructed from the generated
+// client files in Protos-LKTransfer for k6-based testing.
+option csharp_namespace = "LKTransferWS.gRPC.Client";
+
+message TestInterfaceRequest {
+  bytes file_data = 1;
+  string assembly_name = 2;
+  string process_args = 3;
+  string account_no = 4;
+  string password = 5;
+  int32 task_id = 6;
+}
+
+message TestInterfaceResponse {
+  bytes result = 1;
+  string error = 2;
+  string debug_log = 3;
+}
+
+message FileReqRequest {
+  string account_no = 1;
+  string password = 2;
+  int32 task_id = 3;
+}
+
+message FileResponse {
+  string error_message = 1;
+  string trx_file_id = 2;
+  string file_name = 3;
+  string source_location = 4;
+  bytes delivered = 5;
+  int32 bytes = 6;
+  string status_id = 7;
+}
+
+message FileSubmitRequest {
+  string error_message = 1;
+  string account_no = 2;
+  string password = 3;
+  int64 account_id = 4;
+  int32 task_id = 5;
+  string file_name = 6;
+  string source_location = 7;
+  int64 length = 8;
+  bytes binary_contents = 9;
+  string machine_key = 10;
+  string server_key = 11;
+  bool is_compressed = 12;
+}
+
+message FileSubmitResponse {
+  string file_name = 1;
+  string source_location = 2;
+  string error_message = 3;
+  int64 trx_file_id = 4;
+  int64 trx_file_content_id = 5;
+}
+

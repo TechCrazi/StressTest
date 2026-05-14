@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+// Minimal LKTransfer proto subset reconstructed from the generated
+// client files in Protos-LKTransfer for k6-based testing.
+option csharp_namespace = "LKTransferWS.gRPC.Client";
+
+message ValidateAccountRequest {
+  string account_no = 1;
+  string password = 2;
+}
+
+message RegisterAccountRequest {
+  string account_no = 1;
+  string password = 2;
+  int32 task_id = 3;
+  string machine_key = 4;
+  string machine_name = 5;
+  int32 transfer_type_id = 6;
+}
+
+message RegisterAccountResponse {
+  string error_message = 1;
+  string server_key = 2;
+  string practice_name = 3;
+  string system_name = 4;
+  string lab_name = 5;
+  string account_type = 6;
+}
+

@@ -86,6 +86,55 @@ SQL_DATABASE="dbname" \
 dotnet run
 ```
 
+## LKTransfer gRPC k6 test
+The repository now includes a dedicated k6 script for the LKTransfer gRPC contract at `k6/lktransfer-loadtest.js`. It is gRPC-only and does not generate any HTTP traffic. Because the raw LKTransfer proto was not present in the repo, a minimal test-oriented proto subset was reconstructed under `Protos/lktransferws.proto` from the generated client files in `Protos-LKTransfer`.
+
+```bash
+k6 run \
+  -e LK_GRPC_TARGET=host.example.com:443 \
+  -e LK_METHOD=ValidateAccount \
+  -e LK_ACCOUNT_NO=acct \
+  -e LK_PASSWORD=secret \
+  k6/lktransfer-loadtest.js
+```
+
+Supported `LK_METHOD` values are `ValidateAccount`, `RegisterAccount`, `FileRequest`, `FileRequestCmp`, `FileSubmitCmp`, `FileSubmitJava`, and `TestInterfaces`. Method-specific fields such as `LK_MACHINE_KEY`, `LK_TRANSFER_TYPE_ID`, `LK_ACCOUNT_ID`, `LK_SERVER_KEY`, `LK_FILE_SIZE_BYTES`, `LK_ASSEMBLY_NAME`, and `LK_PROCESS_ARGS` can be supplied via environment variables. `LK_REQUEST_JSON` can be used to merge a JSON override into the generated request body when a test needs custom fields.
+
+TLS behavior is controlled with `LK_VERIFY_SSL_CERT`. Set `LK_VERIFY_SSL_CERT=true` to enforce certificate validation. The older `LK_INSECURE_SKIP_TLS_VERIFY` variable is still supported for backward compatibility.
+
+For containerized execution, use the gRPC-only runner in `docker-compose.lktransfer-k6.yaml`:
+
+```bash
+LK_GRPC_TARGET=host.example.com:443 \
+LK_METHOD=ValidateAccount \
+LK_VERIFY_SSL_CERT=true \
+LK_ACCOUNT_NO=acct \
+LK_PASSWORD=secret \
+docker compose -f docker-compose.lktransfer-k6.yaml run --rm lktransfer-k6
+```
+
+Windows PowerShell:
+
+```powershell
+$env:LK_GRPC_TARGET = "host.example.com:443"
+$env:LK_METHOD = "ValidateAccount"
+$env:LK_VERIFY_SSL_CERT = "true"
+$env:LK_ACCOUNT_NO = "acct"
+$env:LK_PASSWORD = "secret"
+docker compose -f docker-compose.lktransfer-k6.yaml run --rm lktransfer-k6
+```
+
+Windows Command Prompt:
+
+```cmd
+set LK_GRPC_TARGET=host.example.com:443
+set LK_METHOD=ValidateAccount
+set LK_VERIFY_SSL_CERT=true
+set LK_ACCOUNT_NO=acct
+set LK_PASSWORD=secret
+docker compose -f docker-compose.lktransfer-k6.yaml run --rm lktransfer-k6
+```
+
 ## Container image
 ```bash
 docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/techcrazi/sql-stress:latest . --push

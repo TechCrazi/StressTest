@@ -1,0 +1,37 @@
+services:
+  lktransfer-k6:
+    # Runs the gRPC-only LKTransfer k6 script.
+    image: grafana/k6:latest
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace:ro
+    entrypoint:
+      - k6
+    command:
+      - run
+      - /workspace/k6/lktransfer-loadtest.js
+    environment:
+      LK_GRPC_TARGET: ${LK_GRPC_TARGET:-host.example.com:443}
+      LK_METHOD: ${LK_METHOD:-ValidateAccount}
+      LK_VUS: ${LK_VUS:-1}
+      LK_DURATION: ${LK_DURATION:-30s}
+      LK_PLAINTEXT: ${LK_PLAINTEXT:-false}
+      LK_VERIFY_SSL_CERT: ${LK_VERIFY_SSL_CERT:-false}
+      LK_INSECURE_SKIP_TLS_VERIFY: ${LK_INSECURE_SKIP_TLS_VERIFY:-true}
+      LK_DEBUG_RESPONSE: ${LK_DEBUG_RESPONSE:-false}
+      LK_SLEEP_SECONDS: ${LK_SLEEP_SECONDS:-0}
+      LK_CONNECT_TIMEOUT: ${LK_CONNECT_TIMEOUT:-10s}
+      LK_ACCOUNT_NO: ${LK_ACCOUNT_NO:-}
+      LK_PASSWORD: ${LK_PASSWORD:-}
+      LK_TASK_ID: ${LK_TASK_ID:-1}
+      LK_MACHINE_KEY: ${LK_MACHINE_KEY:-k6-machine}
+      LK_MACHINE_NAME: ${LK_MACHINE_NAME:-k6-runner}
+      LK_TRANSFER_TYPE_ID: ${LK_TRANSFER_TYPE_ID:-1}
+      LK_ACCOUNT_ID: ${LK_ACCOUNT_ID:-1}
+      LK_SERVER_KEY: ${LK_SERVER_KEY:-}
+      LK_FILE_NAME: ${LK_FILE_NAME:-k6-test.bin}
+      LK_SOURCE_LOCATION: ${LK_SOURCE_LOCATION:-k6}
+      LK_FILE_SIZE_BYTES: ${LK_FILE_SIZE_BYTES:-65536}
+      LK_ASSEMBLY_NAME: ${LK_ASSEMBLY_NAME:-LKTransfer.K6}
+      LK_PROCESS_ARGS: ${LK_PROCESS_ARGS:-k6}
+      LK_REQUEST_JSON: ${LK_REQUEST_JSON:-}

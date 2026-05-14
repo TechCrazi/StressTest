@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+// Minimal LKTransfer proto subset reconstructed from the generated
+// client files in Protos-LKTransfer for k6-based testing.
+option csharp_namespace = "LKTransferWS.gRPC.Client";
+
+message Response {
+  string error_message = 1;
+}
+
